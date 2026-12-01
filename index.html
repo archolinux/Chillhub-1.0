@@ -4,13 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chill Hub 2.0</title>
-    
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-      @font-face {
-        font-family: 'Lobster';
-        src: url('Lobster-Regular.ttf') format('truetype');
-        font-weight: normal;
-        font-style: normal;
       body {
         background-color: #190f1e;
         background-image: linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('bg.gif');
@@ -249,36 +244,4 @@
       // Switch games/soundboard
       function loadGame(title, url, btn) {
         document.getElementById('current-title').innerText = title;
-        document.getElementById('game-frame').src = url;
-        document.getElementById('fullscreen-btn').href = url;
-
-        let tabs = document.querySelectorAll('.game-tab');
-        tabs.forEach(tab => tab.classList.remove('active'));
-        btn.classList.add('active');
-      }
-
-      // Lag Fix toggle
-      let lagFix = false;
-      function toggleLagFix() {
-        lagFix = !lagFix;
-        const btn = document.getElementById('lag-btn');
-        if (lagFix) {
-          document.body.style.backgroundImage = 'none';
-          btn.innerText = '⚡ Lag Fix: ON';
-          btn.style.background = '#00c853';
-        } else {
-          document.body.style.backgroundImage = "linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('/bg.gif')";
-          btn.innerText = '⚡ Lag Fix: OFF';
-          btn.style.background = '#ff66c4';
-        }
-      }
-
-      // Live Visits Counter
-      let visits = localStorage.getItem('chillHubVisits') || 0;
-      visits = Number(visits) + 1;
-      localStorage.setItem('chillHubVisits', visits);
-      document.getElementById('visit-count').innerText = visits;
-    </script>
-
-  </body>
-</html>
+        document.getE
