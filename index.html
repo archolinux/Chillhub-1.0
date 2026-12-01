@@ -240,8 +240,39 @@
       </ul>
     </div>
 
-    <script>
+       <script>
       // Switch games/soundboard
       function loadGame(title, url, btn) {
-        document.getElementById('current-title').innerText = title;
-        document.getE
+        document.getElementById('current-title').innerText = title || 'Chill Hub';
+        document.getElementById('game-frame').src = url;
+        document.getElementById('fullscreen-btn').href = url;
+
+        // Update active button styling
+        const buttons = document.querySelectorAll('.game-tab');
+        buttons.forEach(b => b.classList.remove('active'));
+        if (btn) {
+          btn.classList.add('active');
+        }
+      }
+
+      // Toggle Lag Fix
+      let lagFixOn = false;
+      function toggleLagFix() {
+        lagFixOn = !lagFixOn;
+        const lagBtn = document.getElementById('lag-btn');
+        
+        if (lagFixOn) {
+          document.body.style.backgroundImage = 'none';
+          lagBtn.innerText = '⚡ Lag Fix: ON';
+          lagBtn.style.background = '#00e676';
+          lagBtn.style.color = '#190f1e';
+        } else {
+          document.body.style.backgroundImage = "linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('bg.gif')";
+          lagBtn.innerText = '⚡ Lag Fix: OFF';
+          lagBtn.style.background = '#ff66c4';
+          lagBtn.style.color = '#ffffff';
+        }
+      }
+    </script>
+  </body>
+</html>
