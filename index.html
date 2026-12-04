@@ -134,7 +134,7 @@
         box-shadow: 0 0 25px rgba(255, 105, 180, 0.5);
         border-radius: 16px;
         max-width: 900px;
-        margin: 0 auto 30px auto;
+        margin: 0 auto 25px auto;
         padding: 25px;
       }
       .game-title {
@@ -172,7 +172,7 @@
         border: 1px solid #ffb7c5;
         border-radius: 12px;
         max-width: 900px;
-        margin: 0 auto;
+        margin: 0 auto 25px auto;
         padding: 18px 25px;
         text-align: left;
       }
@@ -187,92 +187,126 @@
         padding-left: 20px;
         line-height: 1.6;
       }
+      textarea {
+        width: 100%;
+        border-radius: 8px;
+        padding: 10px;
+        background: #140b18;
+        color: #ffffff;
+        border: 1px solid #ff69b4;
+        font-family: monospace;
+        box-sizing: border-box;
+        resize: vertical;
+      }
     </style>
   </head>
   <body>
 
     <div class="header">
       <h1>Chill <span class="hub-box">Hub</span></h1>
-      <span class="version-badge">v2.0</span>
+      <span class="version-badge">v2.1</span>
       <div class="live-badge">
         <span class="pulse-dot"></span>
         <span>ONLINE • Visits: <span id="visit-count">1</span></span>
       </div>
       <a href="geo.html" class="top-btn">🖥️ Switch to GEO ONLY VERSION</a>
-      <button id="lag-btn" onclick="toggleLagFix()" class="top-btn" style="background:#ff66c4;"> Join The Mafiso Discord https://discord.gg/89xgk3V83N</button>
+      <button id="lag-btn" onclick="toggleLagFix()" class="top-btn" style="background:#ff66c4;">⚡ Toggle Lag Fix</button>
+      <a href="https://discord.gg" target="_blank" class="top-btn">Join The Mafiso Discord</a>
     </div>
     <p class="subtitle">Credits: Aaron (Designer/Co-Owner) • Zaid (Coder/owner) • Tony (Tester) Ted (First person to use CHillHub 2.0)</p>
 
     <!-- GAME & SOUNDBOARD SWITCHER BUTTONS -->
     <div class="game-bar">
-      <!-- BUTTON 1: GEOMETRY DASH -->
-      <button class="game-tab active" onclick="loadGame('Join The Geometry Discord! https://discord.gg/GjbFJpJ3VM ', 'https://govern.infocommthailand.com/iframe.html?g=KsQAaoFHAgACPoVHRMgSfMwCUUxW', this)">Geometry Dash</button>
-      
-      <!-- BUTTON 2: GAME 2 -->
-      <button class="game-tab" onclick="loadGame('Migual Migual -tony', 'https://s3.amazonaws.com/opiumbest/study', this)">Opium Proxy</button>
-      
-      <!-- BUTTON 3: GAME 3 -->
-      <button class="game-tab" onclick="loadGame('', 'https://kicks-shop.com/#goog_rewarded', this)">Cherri Proxy</button>
-      
-      <!-- BUTTON 4: SOUNDBOARD -->
-      <button class="game-tab" onclick="loadGame('Soundboard', 'https://soundboardguys.com/#google_vignette', this)">Soundboard</button>
-      
-      <!-- BUTTON 5: GAME 5 -->
-      <button class="game-tab" onclick="loadGame('ITS SO LAGGY -ted', 'https://noterplus-187.firebaseapp.com/', this)">Nexora games</button>
+      <button class="game-tab active" onclick="loadGame('Geometry Dash', 'https://infocommthailand.com', this)">Geometry Dash</button>
+      <button class="game-tab" onclick="loadGame('Opium Proxy', 'https://s3.amazonaws.com/opiumbest/study', this)">Opium Proxy</button>
+      <button class="game-tab" onclick="loadGame('Cherri Proxy', 'https://kicks-shop.com/#goog_rewarded', this)">Cherri Proxy</button>
+      <button class="game-tab" onclick="loadGame('Soundboard', 'https://soundboardguys.com', this)">Soundboard</button>
+      <button class="game-tab" onclick="loadGame('Nexora Games', 'https://noterplus-187.firebaseapp.com/', this)">Nexora games</button>
     </div>
 
     <div class="game-container">
       <h2 class="game-title" id="current-title">Geometry Dash</h2>
-      <iframe id="game-frame" src="https://govern.infocommthailand.com/iframe.html?g=KsQAaoFHAgACPoVHRMgSfMwCUUxW" allowfullscreen></iframe>
+      <iframe id="game-frame" src="https://infocommthailand.com" allowfullscreen></iframe>
       <br>
-      <a id="fullscreen-btn" href="https://govern.infocommthailand.com/iframe.html?g=KsQAaoFHAgACPoVHRMgSfMwCUUxW" target="_blank" class="play-btn">
+      <a id="fullscreen-btn" href="https://infocommthailand.com" target="_blank" class="play-btn">
         Open Fullscreen in New Tab
       </a>
+    </div>
+
+    <!-- SAVE CODE VAULT -->
+    <div class="updates-box">
+      <h3>💾 Save Code Vault (Keep Progress When Links Change)</h3>
+      <p style="color: #ffe4e1; font-size: 14px; margin-top: 0;">
+        Export your save code inside the game and paste it below. Even when we replace a broken link on GitHub, your code stays saved right here so you can copy and paste it into the new link!
+      </p>
+      <textarea id="save-vault" rows="3" placeholder="Paste your game save code here..."></textarea>
+      <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <button onclick="saveVaultData()" class="top-btn" style="background: #00e676; color: #190f1e;">💾 Save Code</button>
+        <button onclick="copyVaultData()" class="top-btn" style="background: #ff69b4;">📋 Copy Code for New Link</button>
+        <span id="save-status" style="color: #00e676; font-weight: bold; font-size: 14px;"></span>
+      </div>
     </div>
 
     <!-- CHANGELOG / UPDATES SECTION -->
     <div class="updates-box">
       <h3>Update Log</h3>
       <ul>
-        <li><strong>v2.1:</strong> Added live Online &amp; Visits counter badge, 4 games, and a Soundboard tab!</li>
+        <li><strong>v2.1:</strong> Added Save Code Vault, working Visits counter, 4 games, and a Soundboard tab!</li>
         <li><strong>v2.0:</strong> Added Chill OS 2.0 desktop mode and the Lag Fix performance toggle.</li>
         <li><strong>v1.0:</strong> Official launch with the Cherry Blossom theme, custom Chill Hub logo, game switcher, and team credits.</li>
       </ul>
     </div>
 
-       <script>
-      // Switch games/soundboard
+    <script>
+      // 1. Update and save visit count
+      let visits = parseInt(localStorage.getItem('chillhub_visits') || '0', 10) + 1;
+      localStorage.setItem('chillhub_visits', visits);
+      document.getElementById('visit-count').innerText = visits;
+
+      // 2. Switch games/soundboard
       function loadGame(title, url, btn) {
-        document.getElementById('current-title').innerText = title || 'Chill Hub';
+        document.getElementById('current-title').innerText = title;
         document.getElementById('game-frame').src = url;
         document.getElementById('fullscreen-btn').href = url;
 
-        // Update active button styling
-        const buttons = document.querySelectorAll('.game-tab');
-        buttons.forEach(b => b.classList.remove('active'));
-        if (btn) {
-          btn.classList.add('active');
-        }
+        document.querySelectorAll('.game-tab').forEach(tab => tab.classList.remove('active'));
+        if (btn) btn.classList.add('active');
       }
 
-      // Toggle Lag Fix
-      let lagFixOn = false;
+      // 3. Lag fix toggle
       function toggleLagFix() {
-        lagFixOn = !lagFixOn;
-        const lagBtn = document.getElementById('lag-btn');
-        
-        if (lagFixOn) {
-          document.body.style.backgroundImage = 'none';
-          lagBtn.innerText = '⚡ Lag Fix: ON';
-          lagBtn.style.background = '#00e676';
-          lagBtn.style.color = '#190f1e';
-        } else {
-          document.body.style.backgroundImage = "linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('bg.gif')";
-          lagBtn.innerText = '⚡ Lag Fix: OFF';
-          lagBtn.style.background = '#ff66c4';
-          lagBtn.style.color = '#ffffff';
-        }
-      }
-    </script>
-  </body>
-</html>
+        const isLagFixOn = localStorage.getItem('chillhub_lagfix') === 'true';
+  const newState = !isLagFixOn;
+  localStorage.setItem('chillhub_lagfix', newState);
+  applyLagFix(newState);
+  }
+  function applyLagFix(enabled) {
+  document.body.style.backgroundImage = enabled
+  ? 'none'
+  : "linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('bg.gif')";
+  }
+// 4. Save Code Vault functions
+  function saveVaultData() {
+  const text = document.getElementById('save-vault').value;
+  localStorage.setItem('chillhub_save_vault', text);
+  showStatus("✓ Saved! Safe across GitHub updates.");
+  }
+  function copyVaultData() {
+  const vault = document.getElementById('save-vault');
+  vault.select();
+  navigator.clipboard.writeText(vault.value);
+showStatus("📋 Copied to clipboard! Paste it into the game.");
+}
+function showStatus(msg) {
+const status = document.getElementById('save-status');
+status.innerText = msg;
+setTimeout(() => status.innerText = "", 3500);
+}
+// 5. Restore saved data on page load
+window.addEventListener('DOMContentLoaded', () => {
+applyLagFix(localStorage.getItem('chillhub_lagfix') === 'true');
+const savedCode = localStorage.getItem('chillhub_save_vault');
+if (savedCode) {
+document.getElementById('save-vault').value = savedCode;
+}
+});
