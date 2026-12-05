@@ -258,3 +258,46 @@
 
     <script>
      
+    <script>
+      function loadGame(title, url, btnElement) {
+        document.getElementById('current-title').textContent = title;
+        document.getElementById('game-frame').src = url;
+        document.getElementById('fullscreen-btn').href = url;
+
+        document.querySelectorAll('.game-tab').forEach(tab => tab.classList.remove('active'));
+        if (btnElement) btnElement.classList.add('active');
+      }
+
+      let lagFixActive = false;
+      function toggleLagFix() {
+        lagFixActive = !lagFixActive;
+        const btn = document.getElementById('lag-btn');
+        if (lagFixActive) {
+          document.body.style.backgroundImage = 'none';
+          btn.textContent = '⚡ Lag Fix: ON';
+        } else {
+          document.body.style.backgroundImage = "linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('bg.gif')";
+          btn.textContent = '⚡ Toggle Lag Fix';
+        }
+      }
+
+      function saveVaultData() {
+        const code = document.getElementById('save-vault').value;
+        localStorage.setItem('chillhub_save', code);
+        alert('Save code stored!');
+      }
+
+      function copyVaultData() {
+        const vault = document.getElementById('save-vault');
+        vault.select();
+        navigator.clipboard.writeText(vault.value);
+        alert('Copied to clipboard!');
+      }
+
+      window.onload = function() {
+        const saved = localStorage.getItem('chillhub_save');
+        if (saved) document.getElementById('save-vault').value = saved;
+      };
+    </script>
+  </body>
+</html>
