@@ -217,7 +217,6 @@
 
     <!-- GAME & SOUNDBOARD SWITCHER BUTTONS -->
     <div class="game-bar">
-      <button class="game-tab active" onclick="loadGame('Geometry Dash', 'https://infocommthailand.com', this)">Geometry Dash</button>
       <button class="game-tab" onclick="loadGame('Opium Proxy', 'https://s3.amazonaws.com/opiumbest/study', this)">Opium Proxy</button>
       <button class="game-tab" onclick="loadGame('Cherri Proxy', 'https://kicks-shop.com/#goog_rewarded', this)">Cherri Proxy</button>
       <button class="game-tab" onclick="loadGame('Soundboard', 'https://soundboardguys.com', this)">Soundboard</button>
@@ -258,55 +257,4 @@
     </div>
 
     <script>
-      // 1. Update and save visit count
-      let visits = parseInt(localStorage.getItem('chillhub_visits') || '0', 10) + 1;
-      localStorage.setItem('chillhub_visits', visits);
-      document.getElementById('visit-count').innerText = visits;
-
-      // 2. Switch games/soundboard
-      function loadGame(title, url, btn) {
-        document.getElementById('current-title').innerText = title;
-        document.getElementById('game-frame').src = url;
-        document.getElementById('fullscreen-btn').href = url;
-
-        document.querySelectorAll('.game-tab').forEach(tab => tab.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-      }
-
-      // 3. Lag fix toggle
-      function toggleLagFix() {
-        const isLagFixOn = localStorage.getItem('chillhub_lagfix') === 'true';
-  const newState = !isLagFixOn;
-  localStorage.setItem('chillhub_lagfix', newState);
-  applyLagFix(newState);
-  }
-  function applyLagFix(enabled) {
-  document.body.style.backgroundImage = enabled
-  ? 'none'
-  : "linear-gradient(rgba(15, 10, 20, 0.45), rgba(15, 10, 20, 0.55)), url('bg.gif')";
-  }
-// 4. Save Code Vault functions
-  function saveVaultData() {
-  const text = document.getElementById('save-vault').value;
-  localStorage.setItem('chillhub_save_vault', text);
-  showStatus("✓ Saved! Safe across GitHub updates.");
-  }
-  function copyVaultData() {
-  const vault = document.getElementById('save-vault');
-  vault.select();
-  navigator.clipboard.writeText(vault.value);
-showStatus("📋 Copied to clipboard! Paste it into the game.");
-}
-function showStatus(msg) {
-const status = document.getElementById('save-status');
-status.innerText = msg;
-setTimeout(() => status.innerText = "", 3500);
-}
-// 5. Restore saved data on page load
-window.addEventListener('DOMContentLoaded', () => {
-applyLagFix(localStorage.getItem('chillhub_lagfix') === 'true');
-const savedCode = localStorage.getItem('chillhub_save_vault');
-if (savedCode) {
-document.getElementById('save-vault').value = savedCode;
-}
-});
+     
